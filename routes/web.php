@@ -2,6 +2,9 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\ClassController;
+use App\Http\Controllers\Admin\SubjectController;
 
 // Public routes
 Route::get('/', function () {
@@ -12,7 +15,7 @@ Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [LoginController::class, 'login'])->name('login.post');
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
-// Protected dashboard routes grouped by role
+// Protected routes
 Route::middleware('auth')->group(function () {
     // Admin Dashboard
     Route::get('/admin/dashboard', function () {
@@ -39,8 +42,15 @@ Route::middleware('auth')->group(function () {
         return view('student.dashboard');
     })->name('student.dashboard')->middleware('role:student');
 
-    // Prefect Dashboard (uses student dashboard)
+    // Prefect Dashboard
     Route::get('/prefect/dashboard', function () {
         return view('prefect.dashboard');
     })->name('prefect.dashboard')->middleware('role:prefect');
+
+    // Admin Resource Routes
+    Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
+        Route::resource('users', UserController::class);
+        Route::resource('classes', ClassController::class);
+        Route::resource('subjects', SubjectController::class);
+    });
 });

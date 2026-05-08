@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\ClassController;
 use App\Http\Controllers\Admin\SubjectController;
+use App\Http\Controllers\Admin\ExamController;
 
 // Root route - redirect to appropriate dashboard or login
 Route::get('/', function () {
@@ -33,6 +34,9 @@ Route::middleware('auth')->group(function () {
         Route::resource('users', UserController::class);
         Route::resource('classes', ClassController::class);
         Route::resource('subjects', SubjectController::class);
+        Route::resource('exams', ExamController::class);
+        Route::post('exams/{exam}/publish', [ExamController::class, 'publish'])->name('exams.publish');
+        Route::post('exams/{exam}/archive', [ExamController::class, 'archive'])->name('exams.archive');
     });
 
     // HOD Dashboard

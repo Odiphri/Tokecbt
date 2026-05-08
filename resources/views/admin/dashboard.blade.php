@@ -27,13 +27,13 @@
                 <p class="text-sm uppercase tracking-[0.2em] text-purple-700 font-semibold">Subject Management</p>
                 <p class="mt-4 text-3xl font-semibold text-purple-900">→</p>
             </a>
-            <div class="rounded-lg border border-slate-200 p-6 bg-slate-50">
-                <p class="text-sm uppercase tracking-[0.2em] text-slate-500 font-semibold">Total Users</p>
-                <p class="mt-4 text-3xl font-semibold text-slate-900">{{ \App\Models\User::count() }}</p>
-            </div>
+            <a href="{{ route('admin.exams.index') }}" class="rounded-lg border border-slate-200 p-6 bg-gradient-to-br from-red-50 to-red-100 hover:shadow-lg transition">
+                <p class="text-sm uppercase tracking-[0.2em] text-red-700 font-semibold">Exam Management</p>
+                <p class="mt-4 text-3xl font-semibold text-red-900">→</p>
+            </a>
         </div>
 
-        <div class="grid gap-6 md:grid-cols-3 mb-8">
+        <div class="grid gap-6 md:grid-cols-4 mb-8">
             <div class="rounded-lg border border-slate-200 p-6 bg-slate-50">
                 <p class="text-sm uppercase tracking-[0.2em] text-slate-500">Total Students</p>
                 <p class="mt-4 text-3xl font-semibold text-slate-900">{{ \App\Models\User::whereHas('role', function($q) { $q->where('slug', 'student'); })->count() }}</p>
@@ -46,13 +46,13 @@
                 <p class="text-sm uppercase tracking-[0.2em] text-slate-500">Total Classes</p>
                 <p class="mt-4 text-3xl font-semibold text-slate-900">{{ \App\Models\ClassRoom::count() }}</p>
             </div>
-        </div>
-
-        <div class="grid gap-6 md:grid-cols-3">
             <div class="rounded-lg border border-slate-200 p-6 bg-slate-50">
                 <p class="text-sm uppercase tracking-[0.2em] text-slate-500">Total Subjects</p>
                 <p class="mt-4 text-3xl font-semibold text-slate-900">{{ \App\Models\Subject::count() }}</p>
             </div>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-3">
             <div class="rounded-lg border border-slate-200 p-6 bg-slate-50">
                 <p class="text-sm uppercase tracking-[0.2em] text-slate-500">Total Exams</p>
                 <p class="mt-4 text-3xl font-semibold text-slate-900">{{ \App\Models\Exam::count() }}</p>
@@ -60,6 +60,10 @@
             <div class="rounded-lg border border-slate-200 p-6 bg-slate-50">
                 <p class="text-sm uppercase tracking-[0.2em] text-slate-500">Active Users</p>
                 <p class="mt-4 text-3xl font-semibold text-slate-900">{{ \App\Models\User::where('status', 'active')->count() }}</p>
+            </div>
+            <div class="rounded-lg border border-slate-200 p-6 bg-slate-50">
+                <p class="text-sm uppercase tracking-[0.2em] text-slate-500">Published Exams</p>
+                <p class="mt-4 text-3xl font-semibold text-slate-900">{{ \App\Models\Exam::where('status', 'published')->count() }}</p>
             </div>
         </div>
     </div>

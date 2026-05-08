@@ -6,21 +6,34 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\ClassController;
 use App\Http\Controllers\Admin\SubjectController;
 
-// Public routes
+// Root route - redirect to appropriate dashboard or login
 Route::get('/', function () {
-    return view('welcome');
+    if (auth()->check()) {
+        $user = auth()->user();
+        $roleSlug = $user->role->slug ?? 'student';
+        return redirect()->route($roleSlug . '.dashboard');
+    }
+    return redirect()->route('login');
 })->name('home');
 
+// Authentication routes
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [LoginController::class, 'login'])->name('login.post');
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
-// Protected routes
+// Protected routes - all dashboards and management
 Route::middleware('auth')->group(function () {
-    // Admin Dashboard
+    // Admin Dashboard & Management
     Route::get('/admin/dashboard', function () {
         return view('admin.dashboard');
     })->name('admin.dashboard')->middleware('role:admin');
+
+    // Admin Resource Routes
+    Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
+        Route::resource('users', UserController::class);
+        Route::resource('classes', ClassController::class);
+        Route::resource('subjects', SubjectController::class);
+    });
 
     // HOD Dashboard
     Route::get('/hod/dashboard', function () {
@@ -32,7 +45,7 @@ Route::middleware('auth')->group(function () {
         return view('teacher.dashboard');
     })->name('teacher.dashboard')->middleware('role:teacher');
 
-    // CBT Dashboard
+    // CBT Personnel Dashboard
     Route::get('/cbt/dashboard', function () {
         return view('cbt.dashboard');
     })->name('cbt.dashboard')->middleware('role:cbt');
@@ -46,11 +59,4 @@ Route::middleware('auth')->group(function () {
     Route::get('/prefect/dashboard', function () {
         return view('prefect.dashboard');
     })->name('prefect.dashboard')->middleware('role:prefect');
-
-    // Admin Resource Routes
-    Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
-        Route::resource('users', UserController::class);
-        Route::resource('classes', ClassController::class);
-        Route::resource('subjects', SubjectController::class);
-    });
 });

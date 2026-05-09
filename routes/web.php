@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\ClassController;
@@ -9,8 +10,8 @@ use App\Http\Controllers\Admin\ExamController;
 
 // Root route - redirect to appropriate dashboard or login
 Route::get('/', function () {
-    if (auth()->check()) {
-        $user = auth()->user();
+    if (Auth::check()) {
+        $user = Auth::user();
         $roleSlug = $user->role->slug ?? 'student';
         return redirect()->route($roleSlug . '.dashboard');
     }
